@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JPM KING ULTRA</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    color:white;
+    text-align:center;
+    background:url('background.jpg') no-repeat center/cover;
+    overflow:hidden;
+}
+
+body::before{
+    content:"";
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.7);
+    z-index:-1;
+}
+
+/* LOADING */
+#loading{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:black;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:25px;
+    z-index:999;
+    animation:fadeOut 2s forwards;
+    animation-delay:2s;
+}
+@keyframes fadeOut{
+    to{opacity:0; visibility:hidden;}
+}
+
+/* TEXT GLOW */
+.glow{
+    font-size:28px;
+    text-shadow:0 0 10px cyan,0 0 20px cyan,0 0 40px blue;
+    animation:pulse 2s infinite;
+}
+@keyframes pulse{
+    0%{opacity:0.7;}
+    50%{opacity:1;}
+    100%{opacity:0.7;}
+}
+
+/* BUTTON BRUTAL */
+button{
+    margin-top:20px;
+    padding:15px 25px;
+    font-size:16px;
+    border:none;
+    border-radius:10px;
+    background:linear-gradient(45deg,blue,cyan);
+    color:white;
+    box-shadow:0 0 20px cyan;
+    animation:shake 1s infinite;
+}
+@keyframes shake{
+    0%{transform:translateX(0);}
+    25%{transform:translateX(-2px);}
+    50%{transform:translateX(2px);}
+    75%{transform:translateX(-2px);}
+    100%{transform:translateX(0);}
+}
+
+/* LIST */
+#list{
+    display:none;
+    margin-top:20px;
+}
+
+.item{
+    opacity:0;
+    transform:translateY(30px);
+    animation:show 0.5s forwards;
+}
+@keyframes show{
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* HUJAN */
+.rain{
+    position:fixed;
+    width:2px;
+    height:15px;
+    background:rgba(255,255,255,0.5);
+    animation:rain 1s linear infinite;
+}
+@keyframes rain{
+    to{transform:translateY(100vh);}
+}
+
+/* PARTICLE */
+.particle{
+    position:fixed;
+    width:3px;
+    height:3px;
+    background:white;
+    border-radius:50%;
+    animation:float 6s linear infinite;
+}
+@keyframes float{
+    from{transform:translateY(100vh);}
+    to{transform:translateY(-10vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div id="loading">🔥 LOADING JPM 🔥</div>
+
+<h1 class="glow">JPM KING SUHAI</h1>
+
+<p id="typing"></p>
+
+<button onclick="showList()">🔥 ORDER JPM KLIK 🔥</button>
+
+<div id="list">
+    <h2>DAFTAR HARGA</h2>
+    <div id="items"></div>
+
+    <h3>PAYMENT</h3>
+    <p>DANA: 087864484313 (RIZKI)<br>
+    GOPAY: 087864484313 (RIZKI)<br>
+    QR: MINTA ADMIN 💸</p>
+
+    <a href="https://wa.me/639752925414?text=Mau+Order+JPM+Bang">
+        <button>📲 WHATSAPP GAS</button>
+    </a>
+</div>
+
+<audio id="klik" src="https://www.soundjay.com/buttons/sounds/button-16.mp3"></audio>
+
+<audio autoplay loop>
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
+</audio>
+
+<script>
+// TYPING EFFECT
+let jam = new Date().getHours();
+let text = "Halo Kak ";
+if(jam >=4 && jam<10) text+="Selamat Pagi";
+else if(jam<15) text+="Selamat Siang";
+else if(jam<18) text+="Selamat Sore";
+else text+="Selamat Malam";
+
+let i=0;
+function ketik(){
+    if(i<text.length){
+        document.getElementById("typing").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(ketik,50);
+    }
+}
+ketik();
+
+// DATA LIST
+let data = [
+"▫️ 5K = 50 Member",
+"▫️ 6K = 60 Member",
+"▫️ 7K = 70 Member",
+"▫️ 8K = 80 Member",
+"▫️ 9K = 90 Member",
+"▫️ 10K = 100 Member",
+"▫️ 15K = 150 Member",
+"▫️ 20K = 200 Member",
+"▫️ 25K = 250 Member",
+"▫️ 30K = 300 Member",
+"▫️ 35K = 350 Member",
+"▫️ 40K = 400 Member",
+"▫️ 45K = 450 Member",
+"▫️ 50K = 513 Member ⭐",
+"▫️ 100K = FULL MEMBER 💯"
+];
+
+// SHOW LIST ANIMASI
+function showList(){
+    document.getElementById("list").style.display="block";
+    document.getElementById("klik").play();
+
+    let container = document.getElementById("items");
+    container.innerHTML="";
+
+    data.forEach((d,i)=>{
+        let div=document.createElement("div");
+        div.className="item";
+        div.style.animationDelay = (i*0.2)+"s";
+        div.innerHTML=d;
+        container.appendChild(div);
+    });
+}
+
+// PARTICLE
+for(let i=0;i<40;i++){
+    let p=document.createElement("div");
+    p.className="particle";
+    p.style.left=Math.random()*100+"%";
+    p.style.animationDuration=(Math.random()*5+3)+"s";
+    document.body.appendChild(p);
+}
+
+// HUJAN
+for(let i=0;i<100;i++){
+    let r=document.createElement("div");
+    r.className="rain";
+    r.style.left=Math.random()*100+"%";
+    r.style.animationDuration=(Math.random()*1+0.5)+"s";
+    document.body.appendChild(r);
+}
+</script>
+
+</body>
+</html>
